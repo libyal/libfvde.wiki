@@ -20,14 +20,16 @@ Supported protection methods:
 * VMK key data (as of 20121114 version)
 
 Also see:
-* [VileFault; for accessing FileVault encrypted disk images (or user directories)](https://code.google.com/p/vilefault/)
+* [VileFault](https://code.google.com/p/vilefault/); for accessing FileVault encrypted disk images (or user directories)
 * Infiltrate the Vault: Security Analysis and Decryption of Lion Full Disk Encryption: http://eprint.iacr.org/2012/374.pdf
 * Security Analysis and Decryption of FileVault 2: http://www.cl.cam.ac.uk/~osc22/docs/slides_fv2_ifip_2013.pdf
 
 If you find this project useful please cite the following paper in your publications:
+```
 Omar Choudary, Felix Grobert and Joachim Metz. "Security Analysis and Decryption of Filevault 2",
 in Advances in Digital Forensics IX, IFIP Advances in Information and Communication Technology 410,
 2013, pp 349-363.
+```
 
 Work in progress:
 * removable media volume - without encrypted context
