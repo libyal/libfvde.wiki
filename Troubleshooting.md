@@ -60,6 +60,27 @@ This enables the library to output a lot of format debug information when enable
 
 Also see: [Building](https://github.com/libyal/libfvde/wiki/Building)
 
+#### Sanitizing debug output
+When uploading or sending debug output for troubleshooting remember to sanitize it first.
+
+Remove log lines containing and the corresponding data:
+```
+password
+```
+
+In the encrypted context plist remove the contents from the following keys:
+```
+<key>UserFullName</key>
+<string>...</string>
+```
+
+```
+<key>UserNamesData</key>
+<array>
+  ...
+</array>
+```
+
 ## Crashes
 These are errors when running one of the fvdetools.
 
