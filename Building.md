@@ -1,16 +1,18 @@
 # Introduction
 The libfvde source code can be build with different compilers:
+
 * Using GNU Compiler Collection (GCC)
   * Using Cygwin
 
 Or directly packaged with different package managers:
+
 * Using Debian package tools (DEB)
 * Using RedHat package tools (RPM)
 * Using Mac OS X pkgbuild
 
 # Getting the source
 ## Source package
-To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSLUVJYl9XRWhKSjg/) page and download the file named:
+To retrieve the source package go to the [downloads](https://github.com/libyal/libfvde/releases) page and download the file named:
 ```
 libfvde-experimental-<version>.tar.gz
 ```
@@ -31,6 +33,7 @@ libfvde-<version>
 **If you are not developing it is recommended that you download a source package instead.**
 
 To retrieve the source from the git repository make sure to install:
+
 * git
 * aclocal
 * autoconf
@@ -60,10 +63,12 @@ sudo port install autoconf automake gettext libtool pkgconfig
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libfvde source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
+
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
 If you want to be able to use fvdemount, make sure that:
+
 * on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
 * on a Mac OS X system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
@@ -106,8 +111,10 @@ To make a static library add --enable-shared=no to configure, .e.g:
 
 ## Static executables
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
+
 * glibc
 * fuse (optional, can be disabled by --with-libfuse=no)
+
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -116,6 +123,7 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 
 ## Cygwin
 If you want to use Cygwin to build libfvde make sure to have the following packages installed:
+
 * autoconf
 * automake
 * binutils
@@ -142,6 +150,7 @@ fvdetools/.libs/fvdemount.exe
 Make sure you use define LIBFVDE_DLL_IMPORT before including <libfvde.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * cygwin1.dll
 
 ## Mac OS X
