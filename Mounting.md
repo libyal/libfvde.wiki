@@ -62,17 +62,17 @@ To mount a FVDE volume you can either:
 
 To mount directly from a device file:
 ```
-fvdemount -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG /dev/sda2 /mnt/fvdevolume/
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG /dev/sda2 /mnt/fvdevolume/
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-fvdemount -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o 524288 image.raw /mnt/fvdevolume/
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o 524288 image.raw /mnt/fvdevolume/
 ```
 
 Note that fvdemount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-fvdemount -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o $(( 1024 * 512 )) image.raw /mnt/fvdevolume/
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o $(( 1024 * 512 )) image.raw /mnt/fvdevolume/
 ```
 
 This will expose a device file that provides the RAW volume data contained in the FVDE volume.
@@ -126,13 +126,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the fvdemount -X option:
 ```
-fvdemount -X allow_root -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG image.raw /mnt/fvdevolume/
+fvdemount -X allow_root -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG image.raw /mnt/fvdevolume/
 ```
 
 ## Windows
 To mount a FVDE volume on Windows:
 ```
-fvdemount -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o 524288 image.raw x:
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o 524288 image.raw x:
 ```
 
 At the moment the fvdemount keeps a hold on the console.
