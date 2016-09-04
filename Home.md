@@ -4,20 +4,27 @@ The FVDE format is used by Mac OS X, as of Lion, to encrypt data on a storage me
 
 Project information:
 
+
 * Status: experimental
 * Licence: LGPLv3+
 
 Supported FileVault2 implementations:
 
-* Mac OS X Lion
-* Mac OS X Mountain Lion
+
+* Mac OS X Lion (10.7)
+* Mac OS X Mountain Lion (10.8)
+* Mac OS X Mavericks (10.9)
+* Mac OS X Yosemite (10.10)
+* Mac OS X El Capitan (10.11)
 
 Supported encryption volume types:
+
 
 * removable media volume - with encrypted context (initial support as of 20121113 version)
 * system volume
 
 Supported protection methods:
+
 
 * password
 * recovery password
@@ -25,9 +32,10 @@ Supported protection methods:
 
 Also see:
 
-* [VileFault](https://code.google.com/p/vilefault/); for accessing FileVault encrypted disk images (or user directories)
-* [Infiltrate the Vault: Security Analysis and Decryption of Lion Full Disk Encryption](http://eprint.iacr.org/2012/374.pdf)
-* [Security Analysis and Decryption of FileVault 2](http://www.cl.cam.ac.uk/~osc22/docs/slides_fv2_ifip_2013.pdf)
+
+* [VileFault; for accessing FileVault encrypted disk images (or user directories)](https://code.google.com/p/vilefault/)
+* Infiltrate the Vault: Security Analysis and Decryption of Lion Full Disk Encryption: http://eprint.iacr.org/2012/374.pdf
+* Security Analysis and Decryption of FileVault 2: http://www.cl.cam.ac.uk/~osc22/docs/slides_fv2_ifip_2013.pdf
 
 If you find this project useful please cite the following paper in your publications:
 
@@ -37,6 +45,8 @@ in Advances in Digital Forensics IX, IFIP Advances in Information and Communicat
 
 Work in progress:
 
+
+* DEFLATE compressed XML plist
 * removable media volume - without encrypted context
 * removable media volume - decrypted
 * extend CoreStorage volume support
@@ -44,13 +54,12 @@ Work in progress:
 
 Planned:
 
-* Windows support
-* Python bindings
+
 * Dokan support
 
 For more information see:
 
 * [How to build from source](https://github.com/libyal/libfvde/wiki/Building)
 * [Downloads](https://github.com/libyal/libfvde/releases)
-* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSLUVJYl9XRWhKSjg/)
+* [Documentation](https://github.com/libyal/libfvde/tree/master/documentation)
 

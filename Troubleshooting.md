@@ -96,7 +96,7 @@ make
 
 Run the crashing tool with a debugger, e.g.:
 ```
-gdb --ex r --args fvdeinfo -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG image.raw
+gdb --ex r --args fvdeinfo -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG image.raw
 ```
 
 Generate a back trace:
