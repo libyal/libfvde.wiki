@@ -4,12 +4,10 @@ The FVDE format is used by Mac OS X, as of Lion, to encrypt data on a storage me
 
 Project information:
 
-
 * Status: experimental
 * Licence: LGPLv3+
 
 Supported FileVault2 implementations:
-
 
 * Mac OS X Lion (10.7)
 * Mac OS X Mountain Lion (10.8)
@@ -19,12 +17,10 @@ Supported FileVault2 implementations:
 
 Supported encryption volume types:
 
-
 * removable media volume - with encrypted context (initial support as of 20121113 version)
 * system volume
 
 Supported protection methods:
-
 
 * password
 * recovery password
@@ -32,10 +28,9 @@ Supported protection methods:
 
 Also see:
 
-
 * [VileFault; for accessing FileVault encrypted disk images (or user directories)](https://code.google.com/p/vilefault/)
-* Infiltrate the Vault: Security Analysis and Decryption of Lion Full Disk Encryption: http://eprint.iacr.org/2012/374.pdf
-* Security Analysis and Decryption of FileVault 2: http://www.cl.cam.ac.uk/~osc22/docs/slides_fv2_ifip_2013.pdf
+* [Infiltrate the Vault: Security Analysis and Decryption of Lion Full Disk Encryption](http://eprint.iacr.org/2012/374.pdf)
+* [Security Analysis and Decryption of FileVault 2](http://www.cl.cam.ac.uk/~osc22/docs/slides_fv2_ifip_2013.pdf)
 
 If you find this project useful please cite the following paper in your publications:
 
@@ -45,7 +40,6 @@ in Advances in Digital Forensics IX, IFIP Advances in Information and Communicat
 
 Work in progress:
 
-
 * DEFLATE compressed XML plist
 * removable media volume - without encrypted context
 * removable media volume - decrypted
@@ -53,7 +47,6 @@ Work in progress:
 * partial encrypted volumes
 
 Planned:
-
 
 * Dokan support
 
