@@ -3,6 +3,7 @@ To mount a FileVault Drive Encrypted (FVDE) volume you can use fvdemount.
 
 There is support for the following back-ends:
 
+* Dokan library
 * fuse
 * OSXFuse
 
@@ -62,35 +63,41 @@ To mount a FVDE volume you can either:
 
 To mount directly from a device file:
 ```
-fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG /dev/sda2 /mnt/fvdevolume/
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG /dev/sda2 /mnt/fuse
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o 524288 image.raw /mnt/fvdevolume/
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o 524288 image.raw /mnt/fuse
 ```
 
 Note that fvdemount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o $(( 1024 * 512 )) image.raw /mnt/fvdevolume/
+fvdemount -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG -o $(( 1024 * 512 )) image.raw /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW volume data contained in the FVDE volume.
 ```
-/mnt/fvdevolume/fvde1
+/mnt/fuse/fvde1
 ```
 
 If you get the error:
 ```
-No sub system to mount FVDE volume.
+No sub system to mount FVDE.
 ```
 
 That means fuse was not detected when building the fvdetools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-You can now mount the device file as a loopback device:
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
 ```
-mount -o loop,ro /mnt/fvdevolume/fvde1 /mnt/ntfs_file_system
+mount -o loop,ro /mnt/fuse/fvde1 /mnt/file_system
+```
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/fvde1
 ```
 
 ## Obtaining the volume offset
@@ -110,7 +117,7 @@ Or directly on a partitioned RAW storage media image file:
 fdisk -l image.raw
 ```
 
-## Why is /mnt/fvdevolume/ not accessible as root
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a FVDE volume is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -126,7 +133,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the fvdemount -X option:
 ```
-fvdemount -X allow_root -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG image.raw /mnt/fvdevolume/
+fvdemount -X allow_root -e EncryptedRoot.plist.wipekey -r 35AJ-AC98-TI1H-N4M3-HDUQ-UQFG image.raw /mnt/fuse
 ```
 
 ## Windows
@@ -143,14 +150,14 @@ X:\FVDE1
 ```
 
 # Unmounting
-You can unmount /mnt/fvdevolume/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/fvdevolume/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/fvdevolume/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows

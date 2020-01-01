@@ -47,6 +47,8 @@ To retrieve the source from the git repository make sure to install:
 * autopoint or gettextize
 * libtoolize
 * pkg-config
+* flex
+* byacc
 
 To download and prepare the source for building run:
 ```
@@ -61,14 +63,14 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool pkg-config flex bison
 ```
 
 ### macOS
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
-sudo port install autoconf automake gettext libtool pkgconfig
+sudo port install git autoconf automake gettext libtool pkgconfig flex byacc
 ```
 
 ### Microsoft Visual Studio
@@ -77,10 +79,10 @@ Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'
 git clone https://github.com/libyal/libfvde.git
 cd libfvde\
 .\synclibs.ps1
+.\syncwinflexbison.ps1
+.\synczlib.ps1
 .\autogen.ps1
 ```
-
-Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
 
 # Using GNU Compiler Collection (GCC)
 
@@ -90,6 +92,8 @@ Before you build the libfvde source code using the GNU Compiler Collection (GCC)
 * On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
 Also make sure to have the following dependencies including source headers installed:
+* flex
+* byacc
 * zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 * libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
 
@@ -173,6 +177,8 @@ If you want to use Cygwin to build libfvde make sure to have the following packa
 * libtool
 * make
 * pkg-config
+* flex
+* byacc
 * zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 * openssl-devel (optional but recommended, can be disabled by --with-openssl=no)
 
@@ -196,39 +202,6 @@ To be able to use the DLL on other systems than the build system you'll also nee
 * cygwin1.dll
 
 ## macOS
-### Universal binary
-With XCode you can build a macOS universal binary to run on multiple architectures. The supported architectures and exact command differs per version of macOS.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
@@ -257,8 +230,9 @@ To build libfvde on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are
 # Using Minimalist GNU for Windows (MinGW)
 To compile libfvde using MinGW you'll need:
 * MinGW
+* flex
+* byacc
 * MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
-* Windows Crypto API (libadvapi32) (optional but recommended)
 
 To build use:
 ```
@@ -396,7 +370,6 @@ You can create distribution package by running: "make dist".
 To compile libfvde using Microsoft Visual Studio you'll need:
 
 * zlib (for DEFLATE compression support)
-* Windows Crypto API (libadvapi32)
 
 If you want to be able to use fvdemount you'll need Dokan library see the corresponding section below.
 Otherwise ignore or remove the dokan_dll and fvdemount Visual Studio project files.
@@ -417,29 +390,13 @@ Add the following definitions:
 ```
 
 ## zlib
-Download the latest zlib source distribution package including from the zlib project site: http://www.gzip.org/zlib/.
+Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
 Extract the contents of the zlib source distribution package to the directory containing the libfvde-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
 ## Dokan library
-Get the Dokan installation from: http://dokan-dev.net/en/ and install the driver.
-
-Get the source.
-```
-svn checkout http://dokan.googlecode.com/svn/trunk/ dokan
-```
-
-The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libfvde-```<version>``` directory.
-
-Download [dokan.patch](https://googledrive.com/host/0B3fBvzttpiiSZDA2Y3hBeWRUUzg/dokan.patch).
-
-Apply the patch:
-```
-cd dokan
-patch -p1 < ../dokan.patch
-```
-
-The Dokan library is now ready to be build from the libfvde Visual Studio solution file and will be named dokan.dll.
+Get the Dokan from: http://dokan-dev.github.io and install the library and
+driver.
 
 ## Python-bindings
 To compile the pyfvde Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -548,7 +505,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libfvde using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev flex bison zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -576,7 +533,7 @@ sudo dpkg -i libfvde_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libfvde using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel python3-devel
+dnf install rpm-build flex byacc zlib-devel openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
@@ -607,9 +564,11 @@ The following instructions show how to build libfvde.pkg and libfvde.dmg from th
 
 First build libfvde:
 ```
-./configure --prefix=/usr --enable-python --with-pyprefix
+./configure --prefix=/usr/local --enable-python --with-pyprefix
 make
 ```
+
+For System Integrity Protection "/usr/local" is used instead of "/usr".
 
 Next install the build files using DESTDIR
 ```
@@ -635,7 +594,7 @@ $PWD/tmp/
 If you are planning to distribute libfvde.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libfvde
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libfvde
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libfvde
 ```
 
 To create the package (directory):
