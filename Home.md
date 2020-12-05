@@ -54,5 +54,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libfvde/wiki/Building)
 * [Downloads](https://github.com/libyal/libfvde/releases)
-* [Documentation](https://github.com/libyal/libfvde/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libfvde/tree/main/documentation)
 
