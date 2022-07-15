@@ -34,6 +34,7 @@ libfvde-<version>
 ```
 
 ## Git
+
 **Note that the git repository holds the development version of the source code.**
 
 **If you are not developing it is recommended that you download a source distribution package instead.**
@@ -61,12 +62,21 @@ cd libfvde/
 The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
 ### Debian/Ubuntu
+
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
 sudo apt install git autoconf automake autopoint libtool pkg-config flex bison
 ```
 
+### Fedora
+
+On Fedora based Linux distributions install the following packages:
+```
+sudo dnf install git autoconf automake gettext-devel libtool pkg-config flex byacc
+```
+
 ### macOS
+
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
@@ -74,6 +84,7 @@ sudo port install git autoconf automake gettext libtool pkgconfig flex byacc
 ```
 
 ### Microsoft Visual Studio
+
 Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
 ```
 git clone https://github.com/libyal/libfvde.git
@@ -164,7 +175,7 @@ To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
 
-* a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
+* a Linux machine, you have python3-dev (Debian-based) or python3-devel (RedHat-based) installed.
 * a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
@@ -302,49 +313,6 @@ To install libfvde and tools in the MinGW build tree use:
 sudo make install
 ```
 
-## Using MSYS-MinGW
-MSYS-MinGW provides means to run configure on Windows.
-
-### Installing MSYS-MinGW
-Download mingw-get from http://www.mingw.org/ 
-
-Install mingw-get, you'll only need the command line interface.
-
-More information can be found [here](http://www.mingw.org/wiki/InstallationHOWTOforMinGW).
-
-Start a command prompt and change into the MinGW binaries directory:
-```
-cmd.exe
-cd C:\mingw\bin\
-```
-
-To install the required MinGW and MSYS packages run:
-```
-mingw-get install binutils mingw-runtime w32api libgmp libmpc libiconv pthreads gettext libz gcc-core mingw32-make msys
-```
-
-### Building with MSYS-MinGW
-Start the MSYS shell:
-```
-C:\MinGW\msys\1.0\msys.bat
-```
-
-Make sure the MinGW directory is mounted, otherwise run the following command to mount:
-```
-mkdir /mingw
-mount C:\\MinGW /mingw
-```
-
-**Note: make sure to use the the double \\ and that /mingw has no trailing /**
-
-To build use:
-```
-tar xfv libfvde-experimental-<version>.tar.gz
-cd libfvde-<version>/
-CPPFLAGS=-DWINVER=0x0501 ./configure --prefix=/mingw
-make
-```
-
 ## Using the DLL
 Make sure you use define LIBFVDE_DLL_IMPORT before including <libfvde.h>.
 
@@ -407,9 +375,11 @@ Get the Dokan from: http://dokan-dev.github.io and install the library and
 driver.
 
 ## Python-bindings
-To compile the pyfvde Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
+
+To compile the pyfvde Python-bindings you'll need the Python development files which are part of the Python.org Windows installer package.
 
 The Microsoft Visual Studio files are configured to look in:
+
 ```
 C:\Python2.7\
 ```
@@ -512,23 +482,25 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 # Using Debian package tools (DEB)
 
 To build libfvde using the Debian package tools make sure you have the following packages installed:
+
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev flex bison zlib1g-dev libssl-dev libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config flex bison zlib1g-dev libssl-dev libfuse-dev python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
+
 ```
 cp -rf dpkg debian
 dpkg-buildpackage -rfakeroot
 ```
 
 This will create the following files in the parent directory:
+
 ```
 libfvde_<version>-1_<arch>.deb
 libfvde-dev_<version>-1_<arch>.deb
-libfvde-python_<version>-1_<arch>.deb
 libfvde-python3_<version>-1_<arch>.deb
 libfvde-tools_<version>-1_<arch>.deb
 ```
@@ -545,6 +517,7 @@ dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream ta
 ```
 
 This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+
 ```
 ../libfvde-<version>.orig.tar.gz
 ```
@@ -552,7 +525,7 @@ This means dpkg-buildpackage cannot find the source distribution package. Make s
 # Using RedHat package tools (RPM)
 To build libfvde using the RedHat package tools make sure you have the following packages installed:
 ```
-dnf install rpm-build flex byacc zlib-devel openssl-devel fuse-devel python-devel python3-devel
+dnf install rpm-build flex byacc zlib-devel openssl-devel fuse-devel python3-devel
 ```
 
 To build:
@@ -565,7 +538,6 @@ This will create the following files in the rpmbuild directory:
 ```
 ~/rpmbuild/RPMS/<arch>/libfvde-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libfvde-devel-<version>-1.<arch>.rpm
-~/rpmbuild/RPMS/<arch>/libfvde-python-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libfvde-python3-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libfvde-tools-<version>-1.<arch>.rpm
 ~/rpmbuild/SRPMS/libfvde-<version>-1.src.rpm
