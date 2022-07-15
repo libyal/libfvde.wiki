@@ -25,17 +25,21 @@ Since pyfvde is a wrapper around libfvde it does not have a separate version.
 
 # Open volume
 
+## Open a volume by path
+
 ```
 fvde_volume = pyfvde.volume()
 
 fvde_volume.open("image.raw")
 
+...
+
 fvde_volume.close()
 ```
 
-The explicit call to fvde_volume.close() is not required.
+The explicit call to fvde_volume.close() is not required. Close only must be called once all operations on the volume have been completed.
 
-# Open volume using a file-like object
+## Open a volume using a file-like object
 
 ```
 file_object = open("image.raw", "rb")
@@ -44,10 +48,12 @@ fvde_volume = pyfvde.volume()
 
 fvde_volume.open_file_object(file_object)
 
+...
+
 fvde_volume.close()
 ```
 
-The explicit call to fvde_volume.close() is not required.
+The explicit call to fvde_volume.close() is not required. Close only must be called once all operations on the volume have been completed and will not close the file-like object itself.
 
 # Also see
 
